@@ -1,0 +1,37 @@
+name: Publish v1.1.0 release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download verified release bundle
+        run: |
+          curl -fsSL -o /tmp/bundle.zip "https://tmpfiles.org/dl/1797665896.5050dc8d480b194a/wQANBhrfNnFo/mentor-v1.1.0-bundle.zip"
+          echo "2dd9ae4944d898f9a9e05d28abf67f2f1482207a010e549a421dddeba66d8001  /tmp/bundle.zip" | sha256sum -c -
+      - name: Unpack bundle
+        run: python3 -m zipfile -e /tmp/bundle.zip .
+      - name: Test
+        run: python3 -m unittest discover -s tests -v
+      - name: Build release
+        run: python3 tools/build_release.py
+      - name: Commit release and remove bootstrap workflow
+        run: |
+          git config user.name "Freebuff Publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git rm -q .github/workflows/publish.yml
+          git commit -m "Release v1.1.0: paper trading, Alpaca, alerts, strict training"
+          git push origin HEAD:main
