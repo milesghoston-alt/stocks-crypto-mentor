@@ -73,7 +73,7 @@ Write-Host "  Stocks and Crypto Mentor - Windows installer"
 Write-Host "============================================================"
 Write-Host ""
 
-$required = @("mentor.py", "VERSION", "mentor", "knowledge")
+$required = @("mentor.py", "VERSION", "mentor", "knowledge", "training_data")
 foreach ($item in $required) {
     if (-not (Test-Path (Join-Path $SourceDir $item))) {
         Stop-WithMessage "Installer files are missing ($item). Unzip the whole folder and run Install-Windows.bat from inside it."
@@ -123,7 +123,7 @@ if (Test-Path $StageDir) {
 }
 New-Item -ItemType Directory -Force -Path $StageDir | Out-Null
 
-$copyItems = @("mentor.py", "mentor", "knowledge", "VERSION", "README.md", "INSTALL-GUIDE.md", "LICENSE")
+$copyItems = @("mentor.py", "mentor", "knowledge", "training_data", "VERSION", "README.md", "INSTALL-GUIDE.md", "TRAINING-REPORT.md", "LICENSE")
 foreach ($item in $copyItems) {
     $from = Join-Path $SourceDir $item
     if (Test-Path $from) {

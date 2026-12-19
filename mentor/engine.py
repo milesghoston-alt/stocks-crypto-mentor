@@ -213,17 +213,22 @@ class MentorBrain:
             f"I am {APP_NAME} v{__version__}, a free educational agent built for Moon Buff. "
             "I run on this computer, mostly offline, with no paid APIs and no account sign-in. "
             "I teach stocks and crypto basics, help with research and planning, and warn about risk and fraud. "
-            "I am not a licensed adviser and I cannot tell you what to buy."
+            "I am not a licensed adviser and I cannot tell you what to buy. "
+            "I can also run a fake-money practice trading account with strict risk rules, optional own-key Alpaca paper/live orders, "
+            "buy and sell alerts to your own email or desktop, and offline training on saved market history."
         )
 
     def _about_reply(self) -> str:
         return (
-            "I can help you in five ways:\n"
+            "I can help you in seven ways:\n"
             "1. Teach: short lessons, a 12-week plan, and quizzes on stocks, ETFs, bonds, crypto, taxes, and risk.\n"
             "2. Research: free-source checklists for stocks and crypto, plus a local watchlist.\n"
             "3. Plan: a risk-readiness check and a position-size calculator.\n"
             "4. Warn: clear risk facts and a scam checker for suspicious offers.\n"
             "5. Answer: ask any question in your own words. If I do not know, I will say so.\n"
+            "6. Practice trading: /trade runs a fake-money account with real prices, written reasons, stop-losses, and strict risk limits.\n"
+            "7. Alerts and optional broker: /alerts checks the watchlist and holdings and sends alerts to your own email or desktop. "
+            "You can connect your own Alpaca keys; real-money mode stays off until you turn it on and confirm each order.\n"
             "Core features work with no internet. Live prices are optional and may be delayed. "
             "I do not promise profits and I never tell you to put all your money in one thing."
         )

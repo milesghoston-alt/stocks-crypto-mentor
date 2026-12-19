@@ -144,6 +144,21 @@ def create_research_template(symbol: str, data_dir: Path | None = None,
     return clean, path, text
 
 
+def note_exists(symbol: str, data_dir: Path | None = None) -> bool:
+    """Return True when a saved research note exists for this symbol."""
+    clean = _safe_symbol(symbol.strip().lstrip("$"))
+    if not clean:
+        return False
+    folder = (Path(data_dir) if data_dir else ensure_data_dir()) / "research"
+    if not folder.is_dir():
+        return False
+    try:
+        names = {path.name.upper() for path in folder.glob("*.md")}
+    except OSError:
+        return False
+    return f"{clean}.MD" in names or any(name.startswith(f"{clean}-") and name.endswith(".MD") for name in names)
+
+
 def research_summary(clean: str, path: Path, kind: str) -> str:
     what = "crypto asset" if kind == "crypto" else "stock or ETF"
     lines = [

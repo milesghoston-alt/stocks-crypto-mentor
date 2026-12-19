@@ -29,11 +29,12 @@ INCLUDE_FILES = [
     "VERSION",
     "README.md",
     "INSTALL-GUIDE.md",
+    "TRAINING-REPORT.md",
     "LICENSE",
     "Install-Mac.command",
     "Install-Windows.bat",
 ]
-INCLUDE_DIRS = ["mentor", "knowledge", "install"]
+INCLUDE_DIRS = ["mentor", "knowledge", "training_data", "install"]
 EXECUTABLE = {"Install-Mac.command"}
 SECRET_PATTERNS = [
     r"AKIA[0-9A-Z]{16}",

@@ -13,8 +13,39 @@ The target is to cover at least 80% of what a beginner-to-intermediate investor 
 - 4 groups of free research and safety links
 - 3 interactive planning tools: risk check, position-size calculator, research note generator
 - Local watchlist and progress tracking
+- Practice trading account with strict risk rules and written reasons
+- Optional own-key Alpaca paper/live connection with real-money gates
+- Buy and sell alerts by own-email SMTP or desktop fallback, with manual and scheduled checks
+- Offline training harness: 8 historical market periods x 3 risk profiles = 24 scored sessions
 
 Run `python3 tools/build_release.py` to print the current counts from the live pack.
+
+## Version 1.1 additions
+
+| Requirement | Where it is covered |
+|---|---|
+| Paper account with fake money and real prices | `mentor/trading.py`, `/trade`, `/trade buy`, `/trade sell`, `/trade history`, `/trade reset` |
+| Tracks positions, trades, profit/loss | `data/trading/paper.json`, dashboard, trade journal `data/trading/journal.jsonl` |
+| Optional own Alpaca account, paper keys first | `mentor/alpaca.py`, `/trade connect`, `/trade account`, `/trade broker buy|sell` |
+| Keys stay local, never committed or printed | `mentor/private.py`, `data/private/alpaca.json`, masked `keys_summary`, release secret scan, tests |
+| Real-money mode off until user turns it on | `/trade real keys`, `/trade real on` with typed `ENABLE REAL TRADING`, defaults OFF, tests |
+| Confirmation per real order and local dollar limit | typed `CONFIRM` in `execute_broker_order`, `real_order_limit_usd` rule default $100, tests |
+| Max percent per position, stop-loss, daily loss limit, no all-in | `mentor/trading.py` rules and checks; hard cap 25% on max position; tests |
+| Written reasons for every buy and sell | `trading.validate_reason` (12+ chars), stored thesis and trade reasons; tests |
+| Market check on a schedule and by hand | `/alerts check`, `python3 mentor.py --alerts-check`, `/alerts schedule on|off|status` |
+| Scan watchlist and holdings, apply research rules | `mentor/alerts.py` `evaluate_market`; levels, research note required, stop-loss/near-stop, daily loss, held/stop conflict blocks |
+| Clear alert with reason and what to do | alert fields `reason` and `action`; `format_alert_text`, `format_alert_email`; tests |
+| Email alerts to friend's own address | `/alerts setup`, `/alerts email`, SMTP via `smtplib`; own address only; Ghost inbox blocked and tested |
+| Simple free SMTP setup (Gmail App Password) | `/alerts setup` defaults `smtp.gmail.com:587`; INSTALL-GUIDE and README steps; password hidden and stored locally |
+| Desktop notification fallback | `notify_desktop` (osascript, PowerShell NotifyIcon, notify-send) plus local alert file; tests use fake notifier |
+| Never send alerts to Ghost's inbox | `validate_alert_email`, `send_alert_email`, `BLOCKED_ALERT_ADDRESSES`; tests; alert copy says it never goes to Moon Buff |
+| Training mode replays realistic historical data | `mentor/training.py`, `mentor/strategy.py`, `training_data/market_history.json` from free Yahoo chart endpoint |
+| Strict paper trading with strict risk rules in training | `PaperAccount` and `trading.set_rules` per profile; same rule checks as the app |
+| Scores return vs buy-and-hold, win rate, worst drawdown, violations, stop and position limits | `run_session`, `_score_session`, `summarize_sessions`; every session in `TRAINING-REPORT.md` and `training_results.json` |
+| Many sessions across up/down/volatile/calm markets | 8 historical scenarios x 3 profiles = 24 final sessions; all 8 Round 1 baseline sessions also logged |
+| What the agent learned and what was fixed | `TRAINING-REPORT.md` sections and `tools/run_training.py` `FIXES` |
+| Fix and retest after rule failure or bad loss | Round 1 review fixed exit whipsaw, trim churn, scoring saturation, win-rate display, and alert conflict; final 24/24 pass with 0 violations |
+| Free, no spending, standard library only | No paid APIs or packages; optional own free Alpaca/SMTP accounts only; tests
 
 ## Required topics
 
@@ -75,7 +106,8 @@ The mentor does **not**:
 - Recommend a specific allocation as a personal plan. It gives generic classroom examples with warnings.
 - Provide legal, tax, or accounting advice for an individual situation. It explains concepts and points to official sources.
 - Verify whether a specific person or company is a scam. It flags warning signs and shows how to check regulators.
-- Provide real-time news, analyst reports, or trading execution. It is a learning and research-support tool.
+- Provide real-time news or analyst reports.
+- Place any order without the user's explicit typed command and confirmation. Practice trading is fake money; real-money orders are optional and go only through the user's own Alpaca account after the user enables real mode and confirms every order.
 - Replace a licensed fiduciary adviser, CPA, or tax professional.
 
 The 80% target is a design goal for a beginner-to-intermediate syllabus, not a measured statistical claim. The curriculum covers the core areas a new investor needs and marks the boundaries honestly.

@@ -43,7 +43,7 @@ echo "  Stocks and Crypto Mentor - Mac installer"
 echo "============================================================"
 echo ""
 
-for item in mentor.py VERSION mentor knowledge; do
+for item in mentor.py VERSION mentor knowledge training_data; do
     if [ ! -e "$SCRIPT_DIR/$item" ]; then
         echo "Installer files are missing ($item)."
         echo "Unzip the whole folder first, then double-click Install-Mac.command from inside it."
@@ -89,7 +89,7 @@ echo "Installing to: $INSTALL_ROOT"
 echo ""
 
 mkdir -p "$INSTALL_ROOT" "$DATA_DIR" "$STAGE_DIR"
-for item in mentor.py mentor knowledge VERSION README.md INSTALL-GUIDE.md LICENSE; do
+for item in mentor.py mentor knowledge training_data VERSION README.md INSTALL-GUIDE.md TRAINING-REPORT.md LICENSE; do
     if [ -e "$SCRIPT_DIR/$item" ]; then
         rm -rf "$STAGE_DIR/$item"
         cp -R "$SCRIPT_DIR/$item" "$STAGE_DIR/"

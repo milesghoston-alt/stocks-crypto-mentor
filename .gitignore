@@ -1,5 +1,9 @@
-# Local user data (progress, watchlist, research notes, feedback)
+# Local user data (progress, watchlist, research notes, feedback, paper account)
 user_data/
+# Local private settings (Alpaca keys, SMTP password) must never be committed
+alpaca.json
+alerts.json
+*.key
 # Python caches
 __pycache__/
 *.py[cod]

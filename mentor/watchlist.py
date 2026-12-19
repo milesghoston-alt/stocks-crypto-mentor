@@ -48,6 +48,40 @@ def add_symbol(symbol: str, note: str = "", data_dir: Path | None = None) -> tup
     return True, f"Added {clean} to your watchlist. Add a reason for each idea so you track the business, not just the price."
 
 
+def set_level(symbol: str, level: str, note: str | None = None,
+              data_dir: Path | None = None) -> tuple[bool, str]:
+    """Set a research buy-below price for a watchlist symbol. Use 'off' to clear it."""
+    clean = symbol.strip().upper().lstrip("$")
+    if not clean or not SYMBOL_RE.match(clean):
+        return False, "That does not look like a ticker. Use letters and numbers, like NVDA, VOO, or BTC."
+    items = load_watchlist(data_dir)
+    item = next((row for row in items if row.get("symbol") == clean), None)
+    if item is None:
+        item = {"symbol": clean, "note": "", "added": date.today().isoformat()}
+        items.append(item)
+    text = str(level or "").strip().lower().replace(",", "").replace("$", "")
+    if text in {"off", "clear", "none", "remove", "0"}:
+        item.pop("buy_below", None)
+        _save(data_dir, items)
+        return True, f"Buy-below alert level cleared for {clean}."
+    try:
+        value = float(text)
+    except ValueError:
+        return False, "Use a price, for example: /watchlist level NVDA 120.00 Wait for a better price"
+    if value <= 0 or value != value or value == float("inf"):
+        return False, "The buy-below price must be more than zero."
+    item["buy_below"] = round(value, 6)
+    if note is not None and note.strip():
+        item["note"] = " ".join(note.strip().split())[:300]
+    _save(data_dir, items)
+    reason_tip = "" if item.get("note") else "\nAdd a written reason with: /watchlist add %s your reason" % clean
+    return True, (
+        f"Buy-below alert level set for {clean}: ${item['buy_below']:,.2f}. "
+        "The market check will alert you only when the price is at or below this level, and after you have a research note on file."
+        + reason_tip
+    )
+
+
 def remove_symbol(symbol: str, data_dir: Path | None = None) -> tuple[bool, str]:
     clean = symbol.strip().upper().lstrip("$")
     items = load_watchlist(data_dir)
@@ -76,6 +110,8 @@ def format_watchlist(data_dir: Path | None = None) -> str:
             lines.append(f"   Note: {note}")
         else:
             lines.append("   Note: (none yet - add why you are watching it)")
+        if item.get("buy_below") is not None:
+            lines.append(f"   Buy-below alert level: ${float(item['buy_below']):,.2f}")
     lines.append("")
-    lines.append("Research one idea with /research SYMBOL. Remove one with /watchlist remove SYMBOL.")
+    lines.append("Research one idea with /research SYMBOL. Set an alert level with /watchlist level SYMBOL PRICE reason. Remove one with /watchlist remove SYMBOL.")
     return "\n".join(lines)

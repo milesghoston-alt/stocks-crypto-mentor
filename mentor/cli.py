@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import getpass
 import os
 import re
 import sys
@@ -9,9 +10,13 @@ import webbrowser
 from pathlib import Path
 
 from . import APP_NAME, CONTACT_EMAIL, REPO_URL, __version__
+from . import alerts as alerts_mod
+from . import alpaca
 from . import feedback as feedback_mod
-from . import live, planning, research, update
+from . import live, planning, research, training, update
+from . import trading
 from . import watchlist as watch_mod
+from .storage import load_json, save_json
 from .engine import COMPANY_HINTS, DISCLAIMER, MentorBrain, extract_price_symbol, subject_hint
 from .knowledge import KnowledgeBase
 from .lessons import Progress, lesson_text, next_lesson, plan_text, progress_text
@@ -44,6 +49,39 @@ Commands start with /. You can also just ask a question in your own words.
   /risk               Run a beginner risk-readiness check
   /size               Use the position-size calculator
 
+**PRACTICE TRADING**
+  /trade                         Paper account dashboard (fake money, real prices)
+  /trade rules                   Show the strict risk rules
+  /trade rules set KEY VALUE ... Change rules (for example: max_position 10 stop_loss 8 daily_loss 3)
+  /trade buy SYMBOL AMOUNT your reason...
+  /trade sell SYMBOL QTY|all your reason...
+  /trade history [count]         Recent paper trades and written reasons
+  /trade reset                   Reset the paper account (asks you to confirm)
+  /trade connect                 Save your OWN free Alpaca paper keys on this computer
+  /trade account                 Show your Alpaca paper account
+  /trade broker buy SYMBOL AMOUNT your reason...
+  /trade broker sell SYMBOL QTY|all your reason...
+  /trade real keys               Save your OWN Alpaca live keys (hidden; real mode stays OFF)
+  /trade real on|off             Turn real-money mode on or off (warning + typed phrase)
+  /trade real-buy SYMBOL AMOUNT your reason...
+  /trade real-sell SYMBOL QTY|all your reason...
+  /trade keys                    Show saved key status (masked)
+  /trade disconnect              Delete saved Alpaca keys from this computer
+
+**BUY AND SELL ALERTS**
+  /watchlist level SYMBOL PRICE [reason]  Set a research buy-below alert level
+  /alerts                        Show alert settings and schedule status
+  /alerts setup                  Set your own email and free SMTP app password (hidden)
+  /alerts email ADDRESS          Change only your alert email address
+  /alerts check                  Run the market check on the watchlist and holdings now
+  /alerts test                   Send a test alert (email or desktop fallback)
+  /alerts schedule on|off|status Run the market check every 30 minutes
+  /alerts clear                  Delete saved alert email settings
+
+**PRACTICE TRAINING**
+  /training                      Show the latest practice-mode training summary
+  /training run [quick|all]      Replay saved market history and score rule following
+
 **SAFETY, FEEDBACK, UPDATES**
   /scam <message>     Check an offer or message for common scam warning signs
   /feedback [text]    Save feedback and open an email draft to Moon Buff
@@ -59,6 +97,7 @@ USAGE = f"""{APP_NAME} v{__version__}
 Usage:
   python3 mentor.py                 Start the interactive mentor
   python3 mentor.py --ask "..."     Ask one question and print the answer
+  python3 mentor.py --alerts-check  Run one market check (used by the schedule)
   python3 mentor.py --version       Show the version
   python3 mentor.py --help          Show this help
 
@@ -147,6 +186,18 @@ class MentorCLI:
             except ValueError:
                 self.ui.say("Please type a number, like 10000 or 5. Press Enter to cancel.")
 
+    def _read_secret(self, prompt: str) -> str | None:
+        """Read a password or API secret without echoing it in a real terminal."""
+        if os.environ.get("STOCKS_MENTOR_PLAIN_SECRET") or not sys.stdin.isatty():
+            return self._read(prompt)
+        try:
+            return getpass.getpass(prompt)
+        except (EOFError, KeyboardInterrupt):
+            print("")
+            return None
+        except Exception:  # noqa: BLE001
+            return self._read(prompt)
+
     # ---------- main loop ----------
     def run(self) -> int:
         self.ui.say("")
@@ -221,6 +272,12 @@ class MentorCLI:
             self._handle_research(rest)
         elif command in {"watchlist", "watch"}:
             self._handle_watchlist(rest)
+        elif command == "trade":
+            self._handle_trade(rest)
+        elif command == "alerts":
+            self._handle_alerts(rest)
+        elif command == "training":
+            self._handle_training(rest)
         elif command == "risk":
             self._handle_risk()
         elif command == "size":
@@ -256,7 +313,7 @@ class MentorCLI:
         first = parts[0].lower().strip("?!.,")
         rest = parts[1].strip() if len(parts) > 1 else ""
         with_args = {"learn", "lesson", "quiz", "price", "quote", "research", "watchlist", "watch",
-                     "feedback", "update", "scam", "ask"}
+                     "feedback", "update", "scam", "ask", "trade", "alerts", "training"}
         exact = {"quit", "exit", "help", "plan", "progress", "risk", "sources", "disclaimer", "contact"}
         if first in {"q"} and not rest:
             return "quit", ""
@@ -443,12 +500,27 @@ class MentorCLI:
             self.ui.say(live.format_quote(quote))
 
     def _handle_watchlist(self, rest: str) -> None:
-        parts = rest.strip().split(maxsplit=2)
+        raw = rest.strip()
+        parts = raw.split(maxsplit=2)
         if not parts or parts[0].lower() == "list":
             self.ui.say("")
             self.ui.say(watch_mod.format_watchlist(self.data_dir))
             return
         action = parts[0].lower()
+        if action == "level":
+            bits = raw.split(maxsplit=3)
+            if len(bits) < 3:
+                self.ui.say("Use: /watchlist level SYMBOL PRICE optional reason  (for example: /watchlist level NVDA 120.00 Wait for a better price)")
+                return
+            symbol = bits[1]
+            mapped = live.crypto_symbol_for(symbol)
+            if mapped:
+                symbol = mapped
+            note = bits[3] if len(bits) > 3 else None
+            self.ui.say("")
+            ok, message = watch_mod.set_level(symbol, bits[2], note, self.data_dir)
+            self.ui.say(message)
+            return
         if action == "add":
             if len(parts) < 2:
                 self.ui.say("Use: /watchlist add SYMBOL optional reason")
@@ -471,7 +543,7 @@ class MentorCLI:
             _, message = watch_mod.remove_symbol(symbol, self.data_dir)
             self.ui.say(message)
         else:
-            self.ui.say("Use: /watchlist add SYMBOL optional reason | /watchlist list | /watchlist remove SYMBOL")
+            self.ui.say("Use: /watchlist add SYMBOL optional reason | /watchlist level SYMBOL PRICE optional reason | /watchlist list | /watchlist remove SYMBOL")
 
     def _handle_size(self, rest: str) -> None:
         parts = rest.replace(",", " ").replace("$", "").replace("%", "").split()
@@ -585,6 +657,443 @@ class MentorCLI:
         self.ui.say(f"Project page: {REPO_URL}")
         self.ui.say("Never send passwords, seed phrases, private keys, bank details, or account numbers in feedback.")
 
+    # ---------- trading ----------
+    def _handle_trade(self, rest: str) -> None:
+        raw = rest.strip()
+        bits = raw.split(maxsplit=1)
+        sub = bits[0].lower() if bits else ""
+        arg = bits[1].strip() if len(bits) > 1 else ""
+        account = trading.PaperAccount(self.data_dir)
+        if sub in {"", "dashboard", "status"}:
+            self._trade_dashboard(account)
+        elif sub in {"rules", "rule"}:
+            self._trade_rules(arg)
+        elif sub == "buy":
+            self._trade_paper_buy(account, arg)
+        elif sub == "sell":
+            self._trade_paper_sell(account, arg)
+        elif sub in {"history", "log"}:
+            try:
+                limit = max(1, min(50, int(arg))) if arg else 10
+            except ValueError:
+                limit = 10
+            self.ui.say("")
+            self.ui.say(trading.format_history(account.load().get("trades", []), limit))
+        elif sub == "reset":
+            answer = self._read("Type RESET to erase the practice account and start again with $100,000 fake dollars: ")
+            if answer is None or answer.strip().upper() != "RESET":
+                self.ui.say("Nothing changed.")
+                return
+            account.reset()
+            self.ui.say("Practice account reset to $100,000 fake dollars. The old account file was archived in data/trading. Rules were kept.")
+        elif sub == "connect":
+            self._trade_connect()
+        elif sub == "account":
+            self._trade_account("paper")
+        elif sub == "keys":
+            self.ui.say("")
+            self.ui.say(alpaca.keys_summary(self.data_dir))
+        elif sub == "disconnect":
+            answer = self._read("Delete saved Alpaca keys from this computer? [y/N]: ")
+            if answer is None or answer.strip().lower() not in {"y", "yes"}:
+                self.ui.say("Kept saved keys.")
+                return
+            alpaca.remove_keys(self.data_dir)
+            self.ui.say("Saved Alpaca keys were deleted from this computer. Real-money mode is OFF. The practice account is not affected.")
+        elif sub == "broker":
+            self._trade_broker_command(arg)
+        elif sub == "real":
+            self._trade_real_command(arg)
+        elif sub in {"real-buy", "real-sell"}:
+            self._broker_order("live", "buy" if sub.endswith("buy") else "sell", arg)
+        else:
+            self.ui.say("Unknown /trade command. Try: /trade | /trade rules | /trade buy | /trade sell | /trade history | /trade connect | /trade account | /trade real")
+
+    def _trade_usage(self) -> str:
+        return (
+            "Use: /trade buy SYMBOL AMOUNT your reason...  or  /trade sell SYMBOL QTY|all your reason...\n"
+            "Example: /trade buy VOO 5000 Broad index fund, research note saved, buying below my level.\n"
+            "Every order needs a written reason of at least 12 characters and must pass the strict risk rules."
+        )
+
+    def _trade_dashboard(self, account: trading.PaperAccount) -> None:
+        data = account.load()
+        marks: dict[str, float] = {}
+        failed: list[str] = []
+        for symbol in data.get("positions", {}):
+            try:
+                marks[symbol] = trading.fresh_price(symbol, account.price_fn)
+            except trading.TradingError:
+                failed.append(symbol)
+        if marks:
+            data = account.update_marks(marks)
+        self.ui.say("")
+        self.ui.say(trading.format_dashboard(data, account.rules(), marks=marks or None))
+        if failed:
+            self.ui.say(f"Some prices could not be refreshed; last known prices are shown for: {', '.join(failed)}.")
+        paper_keys = "saved" if alpaca.has_keys(self.data_dir, "paper") else "not connected"
+        self.ui.say(f"Alpaca broker: paper keys {paper_keys}; real-money mode: {'ON' if alpaca.real_enabled(self.data_dir) else 'OFF'}. Use /trade connect to add your own free Alpaca paper keys.")
+
+    def _trade_rules(self, arg: str) -> None:
+        text = arg.strip()
+        if not text:
+            self.ui.say("")
+            self.ui.say(trading.format_rules(trading.load_rules(self.data_dir)))
+            return
+        if not text.lower().startswith("set"):
+            self.ui.say("Use: /trade rules  or  /trade rules set max_position 10 stop_loss 8 daily_loss 3")
+            return
+        tokens = text[3:].strip().split()
+        if not tokens or len(tokens) % 2 != 0:
+            self.ui.say("Use pairs: /trade rules set max_position 10 stop_loss 8 daily_loss 3 max_invested 90 real_order_limit 100")
+            return
+        changes = {tokens[idx]: tokens[idx + 1] for idx in range(0, len(tokens), 2)}
+        try:
+            old, new = trading.set_rules(self.data_dir, changes)
+        except trading.TradingError as exc:
+            self.ui.say("Rules not changed: " + str(exc))
+            return
+        self.ui.say("")
+        self.ui.say("Risk rules updated:")
+        for key in sorted(new):
+            if old.get(key) != new.get(key):
+                self.ui.say(f"- {key}: {old.get(key):g} -> {new[key]:g}")
+        self.ui.say("")
+        self.ui.say(trading.format_rules(new))
+
+    def _trade_paper_buy(self, account: trading.PaperAccount, arg: str) -> None:
+        bits = arg.split(maxsplit=2)
+        if len(bits) < 3:
+            self.ui.say(self._trade_usage())
+            return
+        symbol, amount, reason = bits
+        try:
+            trade = account.buy(symbol, amount, reason)
+        except trading.TradingError as exc:
+            self.ui.say("Trade blocked: " + str(exc))
+            return
+        data = account.load()
+        pos = data.get("positions", {}).get(trade["symbol"], {})
+        self.ui.say("")
+        self.ui.say(f"PAPER BUY filled: {trade['qty']:g} of {trade['symbol']} at ${trade['price']:,.2f} for ${trade['amount']:,.2f}.")
+        self.ui.say(f"Reason saved: {trade['reason']}")
+        self.ui.say(f"Stop-loss set at ${float(pos.get('stop_loss', 0)):,.2f}. Run /alerts check to watch it. Practice money only.")
+        self.ui.say("A stop-loss is a rule, not a guarantee: a gap down can fill at a worse price.")
+
+    def _trade_paper_sell(self, account: trading.PaperAccount, arg: str) -> None:
+        bits = arg.split(maxsplit=2)
+        if len(bits) < 3:
+            self.ui.say("Use: /trade sell SYMBOL QTY|all your reason...  (for example: /trade sell VOO all Trend broke and my thesis changed.)")
+            return
+        symbol, qty, reason = bits
+        try:
+            trade = account.sell(symbol, qty, reason)
+        except trading.TradingError as exc:
+            self.ui.say("Trade blocked: " + str(exc))
+            return
+        self.ui.say("")
+        self.ui.say(f"PAPER SELL filled: {trade['qty']:g} of {trade['symbol']} at ${trade['price']:,.2f} for ${trade['amount']:,.2f}.")
+        self.ui.say(f"Realized profit/loss: ${float(trade['realized_pnl'] or 0):+,.2f}. Reason saved: {trade['reason']}")
+        self.ui.say("Practice money only. Selling does not mean the price will not go back up; it followed your plan.")
+
+    def _trade_connect(self) -> None:
+        self.ui.say("")
+        self.ui.say("**Connect your own Alpaca paper account (optional, free)**")
+        self.ui.say("1. Make a free account at https://alpaca.markets and open Paper Trading.")
+        self.ui.say("2. Create a paper API key pair there. Use paper keys first, never live keys here.")
+        self.ui.say("The keys stay on this computer in data/private/alpaca.json. They are never printed, committed, or sent to Moon Buff or Ghost.")
+        key_id = self._read("Alpaca paper API key ID (or Enter to cancel): ")
+        if key_id is None or not key_id.strip():
+            self.ui.say("Cancelled. Nothing was saved.")
+            return
+        secret = self._read_secret("Alpaca paper API secret (hidden): ")
+        if secret is None or not secret.strip():
+            self.ui.say("Cancelled. Nothing was saved.")
+            return
+        try:
+            info = alpaca.save_keys(self.data_dir, "paper", key_id, secret)
+        except alpaca.AlpacaError as exc:
+            self.ui.say("Keys not saved: " + str(exc))
+            return
+        self.ui.say(f"Paper keys saved locally ({info['key_id_masked']}). Real-money mode is OFF. Use /trade account to check the connection.")
+
+    def _trade_account(self, kind: str) -> None:
+        try:
+            text = alpaca.get_account_summary(self.data_dir, kind)
+        except alpaca.AlpacaError as exc:
+            self.ui.say(str(exc))
+            return
+        self.ui.say("")
+        self.ui.say(text)
+
+    def _trade_broker_command(self, arg: str) -> None:
+        bits = arg.strip().split(maxsplit=1)
+        action = bits[0].lower() if bits else ""
+        rest = bits[1].strip() if len(bits) > 1 else ""
+        if action in {"buy", "sell"}:
+            self._broker_order("paper", action, rest)
+        elif not action:
+            self.ui.say("")
+            self.ui.say(alpaca.keys_summary(self.data_dir))
+            self.ui.say("Use /trade broker buy SYMBOL AMOUNT reason... or /trade broker sell SYMBOL QTY|all reason...")
+        else:
+            self.ui.say("Use: /trade broker buy SYMBOL AMOUNT reason...  or  /trade broker sell SYMBOL QTY|all reason...")
+
+    def _trade_real_command(self, arg: str) -> None:
+        bits = arg.strip().split(maxsplit=1)
+        action = bits[0].lower() if bits else ""
+        rest = bits[1].strip() if len(bits) > 1 else ""
+        if action in {"", "status"}:
+            self.ui.say("")
+            self.ui.say(alpaca.keys_summary(self.data_dir))
+            self.ui.say("Real-money mode only works after you save your own live keys with /trade real keys and turn it on yourself with /trade real on.")
+            return
+        if action == "off":
+            alpaca.set_real_enabled(self.data_dir, False)
+            self.ui.say("Real-money mode is OFF. Paper trading and training still work.")
+            return
+        if action == "keys":
+            self.ui.say("")
+            self.ui.say("**Live Alpaca keys (real money)**")
+            self.ui.say("Only add live keys if you understand the risk. Real-money mode stays OFF after saving keys until you turn it on yourself.")
+            self.ui.say("Keys stay on this computer in data/private/alpaca.json. Never share them and never send them to anyone.")
+            key_id = self._read("Alpaca LIVE API key ID (or Enter to cancel): ")
+            if key_id is None or not key_id.strip():
+                self.ui.say("Cancelled. Nothing was saved.")
+                return
+            secret = self._read_secret("Alpaca LIVE API secret (hidden): ")
+            if secret is None or not secret.strip():
+                self.ui.say("Cancelled. Nothing was saved.")
+                return
+            try:
+                info = alpaca.save_keys(self.data_dir, "live", key_id, secret)
+            except alpaca.AlpacaError as exc:
+                self.ui.say("Keys not saved: " + str(exc))
+                return
+            self.ui.say(f"Live keys saved locally ({info['key_id_masked']}). Real-money mode is still OFF. Read the warning with /trade real on before turning it on.")
+            return
+        if action == "on":
+            if not alpaca.has_keys(self.data_dir, "live"):
+                self.ui.say("No live keys are saved. Add your own with /trade real keys first. Real-money mode stays OFF.")
+                return
+            rules = trading.load_rules(self.data_dir)
+            self.ui.say("")
+            self.ui.say("**REAL-MONEY WARNING**")
+            self.ui.say("- You can lose real money. Prices can gap through stops, and market orders can fill at a different price.")
+            self.ui.say("- The mentor is not a broker or adviser and does not promise profits. Check your Alpaca account yourself.")
+            self.ui.say(f"- Every real order needs your typed {alpaca.CONFIRM_PHRASE}. Each real buy is capped at ${rules['real_order_limit_usd']:,.2f} by your local limit.")
+            self.ui.say("- The position, invested, stop-loss, and daily-loss rules also apply. Real mode stays on until you type /trade real off.")
+            answer = self._read(f"Type {alpaca.REAL_PHRASE} to turn on real-money mode, or press Enter to cancel: ")
+            try:
+                alpaca.set_real_enabled(self.data_dir, True, answer or "")
+            except alpaca.AlpacaError as exc:
+                self.ui.say(str(exc))
+                return
+            self.ui.say("Real-money mode is ON. Be careful. Start small. Use /trade real off to turn it off.")
+            return
+        if action == "account":
+            self._trade_account("live")
+            return
+        if action in {"buy", "sell"}:
+            self._broker_order("live", action, rest)
+            return
+        self.ui.say("Use: /trade real keys | /trade real on | /trade real off | /trade real account | /trade real-buy ... | /trade real-sell ...")
+
+    def _broker_order(self, kind: str, side: str, arg: str) -> None:
+        bits = arg.split(maxsplit=2)
+        if len(bits) < 3:
+            example = "buy" if side == "buy" else "sell"
+            if example == "buy":
+                self.ui.say("Use: /trade broker buy SYMBOL AMOUNT reason...  (or /trade real-buy for real money)")
+            else:
+                self.ui.say("Use: /trade broker sell SYMBOL QTY|all reason...  (or /trade real-sell for real money)")
+            return
+        symbol, size, reason = bits
+
+        def confirm(summary: str) -> str:
+            self.ui.say("")
+            self.ui.say(summary)
+            answer = self._read(f"Type {alpaca.CONFIRM_PHRASE} to send, or anything else to cancel: ")
+            return answer or ""
+
+        try:
+            record = alpaca.execute_broker_order(self.data_dir, kind, side, symbol, size, reason, confirm_fn=confirm)
+        except (alpaca.AlpacaError, trading.TradingError) as exc:
+            self.ui.say("Order not sent: " + str(exc))
+            return
+        self.ui.say("")
+        self.ui.say(alpaca.format_broker_result(record))
+
+    # ---------- alerts ----------
+    def _handle_alerts(self, rest: str) -> None:
+        raw = rest.strip()
+        bits = raw.split(maxsplit=1)
+        action = bits[0].lower() if bits else ""
+        arg = bits[1].strip() if len(bits) > 1 else ""
+        if action in {"", "status", "settings"}:
+            self.ui.say("")
+            self.ui.say(alerts_mod.format_alert_settings(alerts_mod.load_alert_settings(self.data_dir)))
+            last = load_json(alerts_mod.alerts_dir(self.data_dir) / "last_check.json", None)
+            if isinstance(last, dict) and last.get("checked_at"):
+                self.ui.say(f"Last market check: {last.get('checked_at')} | new alerts: {last.get('new_alerts', 0)}")
+            else:
+                self.ui.say("No market check has been run yet. Use /alerts check by hand.")
+            self.ui.say("Schedule: " + alerts_mod.schedule_status())
+            return
+        if action == "setup":
+            self._alerts_setup()
+            return
+        if action == "email":
+            if not arg:
+                self.ui.say("Use: /alerts email your@email.com")
+                return
+            try:
+                email = alerts_mod.validate_alert_email(arg)
+            except alerts_mod.AlertError as exc:
+                self.ui.say(str(exc))
+                return
+            settings = alerts_mod.load_alert_settings(self.data_dir)
+            settings["email"] = email
+            if not settings.get("smtp_user"):
+                settings["smtp_user"] = email
+            try:
+                alerts_mod.save_alert_settings(self.data_dir, settings)
+            except alerts_mod.AlertError as exc:
+                self.ui.say(str(exc))
+                return
+            self.ui.say(f"Alert email set to {email}. Alerts never go to Moon Buff's inbox.")
+            return
+        if action == "check":
+            self.ui.say("Checking free prices and applying your research and risk rules...")
+            result = alerts_mod.run_market_check(self.data_dir)
+            self.ui.say("")
+            self.ui.say(result["text"])
+            return
+        if action == "test":
+            result = alerts_mod.send_test_alert(self.data_dir)
+            self.ui.say("")
+            self.ui.say(result["text"])
+            return
+        if action == "schedule":
+            sub = arg.lower()
+            try:
+                if sub == "on":
+                    self.ui.say(alerts_mod.schedule_install(self.data_dir))
+                elif sub == "off":
+                    self.ui.say(alerts_mod.schedule_remove())
+                elif sub in {"", "status"}:
+                    self.ui.say(alerts_mod.schedule_status())
+                else:
+                    self.ui.say("Use: /alerts schedule on | off | status")
+            except alerts_mod.AlertError as exc:
+                self.ui.say(str(exc))
+            return
+        if action == "clear":
+            answer = self._read("Delete saved alert email settings from this computer? Type YES to confirm: ")
+            if answer is None or answer.strip().upper() != "YES":
+                self.ui.say("Nothing changed.")
+                return
+            alerts_mod.clear_alert_settings(self.data_dir)
+            self.ui.say("Saved alert email settings were deleted. Desktop notification fallback and the local alert file still work.")
+            return
+        self.ui.say("Use: /alerts | /alerts setup | /alerts email ADDRESS | /alerts check | /alerts test | /alerts schedule on|off|status | /alerts clear")
+
+    def _alerts_setup(self) -> None:
+        self.ui.say("")
+        self.ui.say("**Alert email setup (free SMTP, optional)**")
+        self.ui.say("Alerts go only to YOUR own email. They never go to Moon Buff's inbox. Desktop notifications and the local alert file work without email.")
+        raw_email = self._read("Your email address for alerts (or Enter to cancel): ")
+        if raw_email is None or not raw_email.strip():
+            self.ui.say("Cancelled. Nothing was saved.")
+            return
+        try:
+            email = alerts_mod.validate_alert_email(raw_email)
+        except alerts_mod.AlertError as exc:
+            self.ui.say(str(exc))
+            return
+        host_raw = self._read("SMTP server (press Enter for Gmail smtp.gmail.com): ")
+        if host_raw is None:
+            self.ui.say("Cancelled. Nothing was saved.")
+            return
+        host = host_raw.strip() or "smtp.gmail.com"
+        port_raw = self._read("SMTP port (press Enter for 587; use 465 for SSL): ")
+        if port_raw is None:
+            self.ui.say("Cancelled. Nothing was saved.")
+            return
+        try:
+            port = int(port_raw.strip() or "587")
+        except ValueError:
+            self.ui.say("SMTP port must be a number, like 587 or 465. Nothing was saved.")
+            return
+        user_raw = self._read(f"SMTP username (press Enter to use {email}): ")
+        if user_raw is None:
+            self.ui.say("Cancelled. Nothing was saved.")
+            return
+        user = user_raw.strip() or email
+        security = "ssl" if port == 465 else "starttls"
+        self.ui.say("For Gmail: turn on 2-Step Verification, then create a free App Password at https://myaccount.google.com/apppasswords")
+        self.ui.say("Use the 16-character app password, not your normal password. It is stored only on this computer and is never shown.")
+        password = self._read_secret("SMTP app password (hidden; press Enter to skip email and use desktop + local file only): ")
+        if password is None:
+            self.ui.say("Cancelled. Nothing was saved.")
+            return
+        settings = alerts_mod.load_alert_settings(self.data_dir)
+        settings.update({
+            "email": email, "smtp_host": host, "smtp_port": port, "smtp_user": user,
+            "smtp_password": password.strip(), "smtp_security": security, "desktop_enabled": True,
+        })
+        try:
+            saved = alerts_mod.save_alert_settings(self.data_dir, settings)
+        except alerts_mod.AlertError as exc:
+            self.ui.say("Not saved: " + str(exc))
+            return
+        self.ui.say("")
+        self.ui.say(alerts_mod.format_alert_settings(saved))
+        if saved.get("smtp_password"):
+            self.ui.say("Alert email saved. Use /alerts test to send a test to your own address.")
+        else:
+            self.ui.say("Saved locally without email. Desktop notifications and the local alert file work offline. Add an app password later with /alerts setup.")
+
+    # ---------- training ----------
+    def _handle_training(self, rest: str) -> None:
+        raw = rest.strip()
+        bits = raw.split(maxsplit=1)
+        action = bits[0].lower() if bits else ""
+        arg = bits[1].strip() if len(bits) > 1 else ""
+        result_path = self.data_dir / "training" / "last_run.json"
+        if action in {"", "summary", "status"}:
+            self.ui.say("")
+            result = load_json(result_path, None)
+            if isinstance(result, dict) and result.get("sessions"):
+                self.ui.say(training.format_training_summary(result, limit=8))
+            else:
+                self.ui.say("Practice training has not been run in this copy yet. Use /training run all to replay saved market history in paper mode.")
+                self.ui.say("The repository report is TRAINING-REPORT.md. Training uses fake money and strict risk rules; it does not promise profits.")
+            return
+        if action == "run":
+            mode = arg.strip().lower()
+            if mode in {"", "all", "full"}:
+                profiles = list(training.TRAINING_PROFILES.keys())
+            elif mode in {"quick", "standard"}:
+                profiles = ["standard"]
+            elif mode in training.TRAINING_PROFILES:
+                profiles = [mode]
+            else:
+                self.ui.say("Use: /training run all  or  /training run quick  or  /training run standard|conservative|tight")
+                return
+            self.ui.say("Replaying saved market history in paper mode with strict risk rules. This can take a few seconds...")
+            try:
+                result = training.run_training(profiles=profiles)
+            except (FileNotFoundError, ValueError) as exc:
+                self.ui.say("Training could not run: " + str(exc))
+                return
+            save_json(result_path, result)
+            self.ui.say("")
+            self.ui.say(training.format_training_summary(result, limit=len(result.get("sessions", []))))
+            self.ui.say(f"\nSaved training results on this computer: {result_path}")
+            return
+        self.ui.say("Use: /training (summary) or /training run [quick|all|standard|conservative|tight]")
+
     def _handle_update(self, rest: str) -> None:
         force = rest.strip().lower() in {"force", "reinstall", "--force"}
         self.ui.say("")
@@ -602,6 +1111,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if "-h" in args or "--help" in args:
         print(USAGE.strip())
+        return 0
+    if args and args[0] == "--alerts-check":
+        try:
+            data_dir = ensure_data_dir()
+            result = alerts_mod.run_market_check(data_dir)
+        except Exception as exc:  # noqa: BLE001
+            print(f"Alert check failed: {exc}")
+            return 1
+        print(result["text"])
         return 0
     if args and args[0] == "--ask":
         if len(args) < 2 or not " ".join(args[1:]).strip():
