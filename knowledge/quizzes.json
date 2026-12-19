@@ -1,0 +1,386 @@
+{
+  "m01-l1": [
+    {
+      "q": "Which money is most suitable to invest in stocks or crypto?",
+      "options": ["Money for next month's rent", "Money you will not need for several years and could afford to lose", "Borrowed money from a credit card", "An emergency fund you may need soon"],
+      "answer": 1,
+      "explain": "Invest only money you can leave alone for years and lose without wrecking your life. Near-term needs and emergency savings belong in insured cash."
+    }
+  ],
+  "m01-l2": [
+    {
+      "q": "What is the difference between volatility and permanent loss?",
+      "options": ["They are the same thing", "Volatility is only for crypto; permanent loss is only for stocks", "Volatility is price movement; permanent loss is money that does not come back", "Volatility guarantees a permanent loss"],
+      "answer": 2,
+      "explain": "Prices move up and down all the time. A permanent loss happens when the business fails or you are forced to sell at a low price."
+    }
+  ],
+  "m01-l3": [
+    {
+      "q": "Using the Rule of 72, about how long does money take to double at a 6% yearly return?",
+      "options": ["6 years", "12 years", "36 years", "72 years"],
+      "answer": 1,
+      "explain": "Divide 72 by the yearly return: 72 / 6 = 12 years. It is a rough estimate, and real returns are not steady."
+    }
+  ],
+  "m01-l4": [
+    {
+      "q": "What is an employer 401(k) match?",
+      "options": ["A tax penalty for withdrawing early", "A government bond", "Extra money your employer adds when you contribute to the plan", "A type of stock index"],
+      "answer": 2,
+      "explain": "A match is extra pay for contributing. Check the vesting rules and the fees in your plan."
+    }
+  ],
+  "m02-l1": [
+    {
+      "q": "What does owning one share of a company mean?",
+      "options": ["You lent money to the company and must be repaid first", "You own a small piece of the business and have a claim on what is left after other claims are paid", "You are guaranteed a yearly profit", "You control the company's daily decisions"],
+      "answer": 1,
+      "explain": "A share is part ownership. Shareholders are residual owners, paid after lenders and other claims."
+    }
+  ],
+  "m02-l2": [
+    {
+      "q": "In the US, when does a regular stock trade normally settle?",
+      "options": ["Immediately", "On the next business day (T+1)", "At the end of the month", "After one year"],
+      "answer": 1,
+      "explain": "US stock trades normally settle on the next business day, called T+1. Settlement is the official transfer of cash and shares."
+    }
+  ],
+  "m02-l3": [
+    {
+      "q": "A broad market index falls 22% from its recent high. What is this usually called?",
+      "options": ["A bull market", "A bear market", "A dividend", "A stock split"],
+      "answer": 1,
+      "explain": "A fall of 20% or more from a recent high is commonly called a bear market. A fall of 10% or more is a correction."
+    }
+  ],
+  "m02-l4": [
+    {
+      "q": "What is the bid-ask spread?",
+      "options": ["The gap between the highest price a buyer will pay now and the lowest price a seller will accept now", "The yearly fee of a mutual fund", "The difference between a stock's 52-week high and low", "The interest rate on a bond"],
+      "answer": 0,
+      "explain": "The spread is a trading cost. It is usually tiny for liquid large stocks and much wider in thin or fast markets."
+    }
+  ],
+  "m03-l1": [
+    {
+      "q": "Which risk can diversification reduce most directly?",
+      "options": ["The risk that the whole stock market falls", "Inflation risk", "Company-specific risk, such as one firm failing", "Interest-rate risk"],
+      "answer": 2,
+      "explain": "Spreading money across many companies reduces the damage from one failure. It cannot remove overall market risk."
+    }
+  ],
+  "m03-l2": [
+    {
+      "q": "What is the main difference between a traditional mutual fund and an ETF?",
+      "options": ["ETFs trade on an exchange during the day; traditional mutual funds trade once daily at NAV", "Mutual funds never hold stocks", "ETFs are guaranteed to beat the market", "Mutual funds can only be bought by institutions"],
+      "answer": 0,
+      "explain": "An ETF trades like a stock during market hours. A traditional open-end mutual fund is priced once a day at net asset value."
+    }
+  ],
+  "m03-l3": [
+    {
+      "q": "Fund A charges 0.05% a year and Fund B charges 1.00% a year for the same index. What is the most likely long-term effect?",
+      "options": ["Fund B will always perform better because it costs more", "Fund A keeps more of the return, and the gap grows over time", "There is no difference unless you trade daily", "Expense ratios are only charged once when you buy"],
+      "answer": 1,
+      "explain": "A 0.95 percentage-point yearly difference can become a large sum over decades. Fees are taken from the fund's return each year."
+    }
+  ],
+  "m03-l4": [
+    {
+      "q": "You own an S&P 500 index fund, a total US market fund, and a large-cap growth fund. What is the main issue?",
+      "options": ["You are guaranteed to lose money", "You probably own many of the same big companies several times, so your portfolio is less diversified than it looks", "These funds cannot be held in the same account", "You must sell one within 24 hours"],
+      "answer": 1,
+      "explain": "Overlapping funds can quietly concentrate your money in the same stocks. Check top holdings before adding another fund."
+    }
+  ],
+  "m04-l1": [
+    {
+      "q": "Market interest rates rise sharply. What usually happens to the price of an existing bond paying a lower fixed rate?",
+      "options": ["It rises", "It falls", "It stays exactly the same", "It becomes a stock"],
+      "answer": 1,
+      "explain": "Existing bonds must fall in price until their yield is competitive with new bonds. Bond prices and yields move in opposite directions."
+    }
+  ],
+  "m04-l2": [
+    {
+      "q": "A bond fund has an average duration of 6 years. If market rates rise by 1 percentage point, what is the rough price effect?",
+      "options": ["A gain of about 6%", "No change", "A fall of about 6%", "A fall of about 60%"],
+      "answer": 2,
+      "explain": "Duration estimates sensitivity to a 1-point rate change. A 6-year duration implies roughly a 6% price fall, all else equal."
+    }
+  ],
+  "m04-l3": [
+    {
+      "q": "Which of these is a US Treasury bill?",
+      "options": ["A government bond that matures in one year or less", "A share of a technology company", "A bond that can never default", "A bank deposit insured by the FDIC"],
+      "answer": 0,
+      "explain": "Treasury bills mature in a year or less. Notes run 2-10 years and bonds run 20-30 years. Treasuries are not FDIC-insured deposits."
+    }
+  ],
+  "m04-l4": [
+    {
+      "q": "Why did bonds fail to protect stock investors in 2022?",
+      "options": ["Bonds stopped paying interest forever", "Inflation surged and interest rates rose quickly, so stocks and bonds both fell", "The US government canceled all Treasury bonds", "Bonds became stocks"],
+      "answer": 1,
+      "explain": "2022 showed that stocks and bonds can fall together. Bonds are a useful stabilizer but not a guaranteed hedge."
+    }
+  ],
+  "m05-l1": [
+    {
+      "q": "A stock costs $50 and pays $2 per year in dividends. What is the dividend yield?",
+      "options": ["2%", "4%", "25%", "50%"],
+      "answer": 1,
+      "explain": "Dividend yield = annual dividend / share price = $2 / $50 = 4%. A falling price raises the yield, which can signal trouble."
+    }
+  ],
+  "m05-l2": [
+    {
+      "q": "A company pays out more in dividends than it earns and is borrowing to fund the payout. What is the main worry?",
+      "options": ["The dividend may be cut or suspended", "The stock must split", "The yield is too low", "The company has too much cash"],
+      "answer": 0,
+      "explain": "A dividend is not a promise. Paying more than the company earns and borrowing to do it is a classic warning sign of a possible cut."
+    }
+  ],
+  "m05-l3": [
+    {
+      "q": "A company reports record profit but its stock falls after the report. Which is a reasonable explanation?",
+      "options": ["Profits and stock prices never move together", "Investors expected even better results or weaker future guidance", "The stock exchange canceled the company", "Dividends are always cut after a profit"],
+      "answer": 1,
+      "explain": "Prices react to results versus expectations. Beating the past is not enough if the market expected more."
+    }
+  ],
+  "m05-l4": [
+    {
+      "q": "A company does a 2-for-1 stock split. What happens to your 10 shares worth $200 each?",
+      "options": ["You own 20 shares worth about $100 each, so total value is unchanged", "You own 20 shares still worth $200 each", "You own 5 shares worth $400 each", "You receive a cash dividend of $200"],
+      "answer": 0,
+      "explain": "A split changes the number of shares and the price, not your total ownership value or the business."
+    }
+  ],
+  "m06-l1": [
+    {
+      "q": "Which financial statement is a snapshot of what a company owns and owes at one moment?",
+      "options": ["The income statement", "The balance sheet", "The cash flow statement", "The earnings call transcript"],
+      "answer": 1,
+      "explain": "The balance sheet is a snapshot: assets equal liabilities plus shareholders' equity. The income statement covers a period."
+    }
+  ],
+  "m06-l2": [
+    {
+      "q": "How is gross margin calculated?",
+      "options": ["Net income divided by shares", "(Revenue - cost of goods sold) / revenue", "Revenue divided by total debt", "Operating cash flow minus capital spending"],
+      "answer": 1,
+      "explain": "Gross margin shows how much is left from sales after the direct cost of making the product. Compare it with close peers and the company's own history."
+    }
+  ],
+  "m06-l3": [
+    {
+      "q": "A company with heavy debt goes bankrupt. Who is generally paid first?",
+      "options": ["Common shareholders", "Company executives", "Lenders and bondholders", "The stock exchange"],
+      "answer": 2,
+      "explain": "Lenders and bondholders have claims ahead of common shareholders. Common stock often ends up worthless in bankruptcy."
+    }
+  ],
+  "m06-l4": [
+    {
+      "q": "How is free cash flow calculated?",
+      "options": ["Revenue minus dividends", "Net income plus share buybacks", "Operating cash flow minus capital expenditure", "Cash plus total debt"],
+      "answer": 2,
+      "explain": "Free cash flow is the cash left after operating the business and paying for capital spending. It is available for debt, dividends, buybacks, or reinvestment."
+    }
+  ],
+  "m07-l1": [
+    {
+      "q": "Which is usually considered a defensive sector?",
+      "options": ["Consumer staples", "Consumer discretionary", "Semiconductors", "Energy"],
+      "answer": 0,
+      "explain": "Consumer staples companies sell things people need in good times and bad, such as food and household products. Semiconductors and consumer discretionary are more cyclical."
+    }
+  ],
+  "m07-l2": [
+    {
+      "q": "A stock costs $60 and earns $3 per share. What is its PE ratio?",
+      "options": ["3", "20", "60", "180"],
+      "answer": 1,
+      "explain": "PE = price / earnings per share = $60 / $3 = 20. It means you pay $20 for each $1 of yearly profit."
+    }
+  ],
+  "m07-l3": [
+    {
+      "q": "Which valuation measure is often most useful for a bank?",
+      "options": ["Price-to-book (P/B)", "Price-to-sales (P/S)", "Number of TikTok followers", "Gross merchandise volume"],
+      "answer": 0,
+      "explain": "Banks' assets and liabilities are mostly financial, so book value is meaningful. P/B is a common starting point for banks and insurers."
+    }
+  ],
+  "m07-l4": [
+    {
+      "q": "What is a value trap?",
+      "options": ["A stock that is cheap and guaranteed to rebound", "A stock that looks cheap but keeps falling because the business is getting worse", "A bond that matures early", "A fund with a very low fee"],
+      "answer": 1,
+      "explain": "A low PE is not enough. If revenue, margins, and debt are deteriorating, cheap can get cheaper."
+    }
+  ],
+  "m08-l1": [
+    {
+      "q": "Where can you read a US public company's official annual report (Form 10-K)?",
+      "options": ["SEC EDGAR", "A random comment on social media", "A paid promoter's group chat", "The company's competitor's website"],
+      "answer": 0,
+      "explain": "SEC EDGAR is the official filing database. Company investor relations pages also post reports."
+    }
+  ],
+  "m08-l2": [
+    {
+      "q": "What is a good first step when researching a stock?",
+      "options": ["Check the price chart for the last hour", "Explain the business in two sentences", "Ask an influencer for a target price", "Borrow money to buy a small amount"],
+      "answer": 1,
+      "explain": "If you cannot explain how the company makes money, you cannot judge its risks or value. Start with the business."
+    }
+  ],
+  "m08-l3": [
+    {
+      "q": "A token has a $100 million market cap and a $1 billion fully diluted valuation (FDV). What does that suggest?",
+      "options": ["The token is guaranteed to rise 10x", "A large amount of future supply may come to market and dilute holders", "The project already has $1 billion in cash", "The token cannot be traded"],
+      "answer": 1,
+      "explain": "FDV counts tokens that do not circulate yet. Unlocks can add selling pressure. Read the vesting schedule."
+    }
+  ],
+  "m08-l4": [
+    {
+      "q": "What is a watchlist for?",
+      "options": ["A list of things you must buy today", "A place to track ideas and questions with reasons and review dates", "A guarantee that the listed stocks will go up", "A replacement for reading financial statements"],
+      "answer": 1,
+      "explain": "A watchlist supports patience and learning. Adding an item is not a buy signal."
+    }
+  ],
+  "m09-l1": [
+    {
+      "q": "What does SIPC protect?",
+      "options": ["Your losses when a stock falls", "Customers of a failed or bankrupt brokerage firm, up to set limits", "Any crypto price drop", "Your bank deposits"],
+      "answer": 1,
+      "explain": "SIPC protects against certain broker failures, not against bad investments. FDIC protects bank deposits."
+    }
+  ],
+  "m09-l2": [
+    {
+      "q": "What is true about a sell stop order?",
+      "options": ["It guarantees you will sell at the stop price", "It becomes a market order when triggered and can fill much lower in a crash", "It can only be used for crypto", "It pays a dividend"],
+      "answer": 1,
+      "explain": "A stop order becomes a market order once the stop price trades. In a gap down or crash, the fill can be well below the stop."
+    }
+  ],
+  "m09-l3": [
+    {
+      "q": "What is payment for order flow?",
+      "options": ["A dividend paid by a stock exchange", "A broker sending customer orders to market makers that pay the broker for them", "A tax on capital gains", "A fee paid by mutual funds to the SEC"],
+      "answer": 1,
+      "explain": "Many zero-commission brokers earn money this way. It is legal and disclosed, but it shows that 'free' trading still has a business model."
+    }
+  ],
+  "m09-l4": [
+    {
+      "q": "What happens if borrowing on margin goes against you?",
+      "options": ["The broker may issue a margin call and sell your positions to cover the loan", "The loss is guaranteed to be reversed", "You get free shares", "The government pays the loan"],
+      "answer": 0,
+      "explain": "Leverage magnifies losses. A margin call forces you to add cash or have positions sold, often at the worst time."
+    }
+  ],
+  "m10-l1": [
+    {
+      "q": "What is Bitcoin's maximum supply?",
+      "options": ["21 million coins", "100 million coins", "There is no limit", "1 billion coins"],
+      "answer": 0,
+      "explain": "Bitcoin's rules cap supply at 21 million coins. Scarcity does not guarantee a higher price: demand matters."
+    }
+  ],
+  "m10-l2": [
+    {
+      "q": "What is a crypto token?",
+      "options": ["Always the native coin of its own blockchain", "An asset created on an existing blockchain using a smart contract", "A share of a publicly traded company", "A US Treasury bond"],
+      "answer": 1,
+      "explain": "A token is built on an existing blockchain, such as an ERC-20 token on Ethereum. A coin is native to its own chain."
+    }
+  ],
+  "m10-l3": [
+    {
+      "q": "What is gas on Ethereum?",
+      "options": ["A reward paid only to Bitcoin miners", "A fee paid to process transactions and smart contracts", "A type of stablecoin", "A stock exchange"],
+      "answer": 1,
+      "explain": "Gas is the fee for computation on Ethereum. It rises when the network is busy and pays validators."
+    }
+  ],
+  "m10-l4": [
+    {
+      "q": "Someone claiming to be wallet support asks for your seed phrase to fix a problem. What should you do?",
+      "options": ["Share it, but only after checking their profile picture", "Share it only if they promise not to steal anything", "Never share it. Anyone with the seed phrase can take the funds", "Send it by email instead of chat"],
+      "answer": 2,
+      "explain": "No legitimate support person needs your seed phrase. Sharing it hands over control of your crypto."
+    }
+  ],
+  "m11-l1": [
+    {
+      "q": "Which risk do you take when crypto is held on a centralized exchange?",
+      "options": ["Counterparty risk: the exchange could fail, be hacked, or freeze withdrawals", "FDIC insurance will cover any loss", "SIPC will replace stolen crypto", "There is no risk because crypto trades 24/7"],
+      "answer": 0,
+      "explain": "Crypto on an exchange depends on the company. It is not SIPC- or FDIC-protected as crypto. Consider how much you leave on any platform."
+    }
+  ],
+  "m11-l2": [
+    {
+      "q": "Which statement about stablecoins is correct?",
+      "options": ["They are FDIC-insured bank deposits", "They can lose their peg and are not FDIC-insured", "They can never lose value", "They always pay a safe 20% yield"],
+      "answer": 1,
+      "explain": "Stablecoins aim for a fixed value but can depeg. They add issuer, reserve, and regulatory risk, and are not bank deposits."
+    }
+  ],
+  "m11-l3": [
+    {
+      "q": "Why can a large token unlock matter to a holder?",
+      "options": ["It increases the number of tokens available to sell, which can pressure the price", "It guarantees the price will rise", "It removes all smart-contract risk", "It converts the token into a Treasury bond"],
+      "answer": 0,
+      "explain": "Unlocks release previously locked tokens to the team, investors, or treasury. More supply can create selling pressure, especially if demand is thin."
+    }
+  ],
+  "m11-l4": [
+    {
+      "q": "After losing money in a crypto scam, someone offers to recover it for an upfront fee. What is the safest assumption?",
+      "options": ["They are probably a recovery scammer and may be tied to the original scam", "They are always legitimate if they show a certificate", "Paying the fee guarantees recovery", "The government requires you to pay them"],
+      "answer": 0,
+      "explain": "Recovery scams target victims a second time. Do not pay upfront fees. Report the original scam to official agencies instead."
+    }
+  ],
+  "m12-l1": [
+    {
+      "q": "Your portfolio is $10,000. You put 5% in one speculative stock and it falls 50%. What is the loss?",
+      "options": ["$50, which is 0.5% of the portfolio", "$250, which is 2.5% of the portfolio", "$500, which is 5% of the portfolio", "$2,500, which is 25% of the portfolio"],
+      "answer": 1,
+      "explain": "5% of $10,000 is $500. A 50% fall loses $250, or 2.5% of the whole portfolio. Small position sizes limit the damage."
+    }
+  ],
+  "m12-l2": [
+    {
+      "q": "What is rebalancing?",
+      "options": ["Selling everything before a crash", "Bringing your portfolio back to its target mix of assets", "Buying only the best-performing fund each year", "Moving all your money to crypto"],
+      "answer": 1,
+      "explain": "Rebalancing restores your target weights. It can be done once a year or when the mix drifts, with new contributions or careful trades."
+    }
+  ],
+  "m12-l3": [
+    {
+      "q": "For US federal tax, which of these is generally a taxable event?",
+      "options": ["Trading Bitcoin for Ethereum", "Reading a crypto price chart", "Opening a wallet", "Writing a research note"],
+      "answer": 0,
+      "explain": "Crypto is treated as property. Trading one crypto for another is generally a taxable disposition, even if no dollars are involved."
+    }
+  ],
+  "m12-l4": [
+    {
+      "q": "What does a fiduciary financial adviser owe you?",
+      "options": ["A guarantee of profits", "A duty to put your interests first", "Permission to share your seed phrase", "A promise to beat the market every year"],
+      "answer": 1,
+      "explain": "A fiduciary must put your interests first. Still check how the adviser is paid and verify their credentials."
+    }
+  ]
+}

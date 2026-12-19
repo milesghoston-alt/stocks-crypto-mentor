@@ -1,0 +1,56 @@
+{
+  "title": "Your 12-week starter plan",
+  "how_to_use": "Do four short lessons each week. Each lesson takes 5-8 minutes and ends with one quiz question. Type /learn to start the next lesson.",
+  "modules": [
+    {"number": 1, "title": "Money foundations", "goal": "Know when to invest, how risk works, and why compounding needs time."},
+    {"number": 2, "title": "How the stock market works", "goal": "Understand shares, exchanges, indexes, and the mechanics behind a trade."},
+    {"number": 3, "title": "Funds and diversification", "goal": "Compare ETFs, mutual funds, and index funds, and build a simple core."},
+    {"number": 4, "title": "Bonds and income", "goal": "Understand bond prices, yields, risks, and the stabilizer role in a portfolio."},
+    {"number": 5, "title": "Dividends, earnings, and total return", "goal": "Read dividends, earnings reports, splits, buybacks, and dilution."},
+    {"number": 6, "title": "Reading a company", "goal": "Use the three financial statements to judge profit, debt, and cash flow."},
+    {"number": 7, "title": "Valuation and sectors", "goal": "Use PE and other multiples, understand sectors, and build a thesis with a bear case."},
+    {"number": 8, "title": "Research tools and watchlists", "goal": "Use free primary sources and run a repeatable research routine."},
+    {"number": 9, "title": "Orders, brokers, and costs", "goal": "Choose a broker, use order types safely, and see hidden costs."},
+    {"number": 10, "title": "Crypto: how it works", "goal": "Understand blockchains, coins vs tokens, Ethereum, and safe custody."},
+    {"number": 11, "title": "Crypto markets, stablecoins, and security", "goal": "Understand exchanges, stablecoins, tokenomics, and common scams."},
+    {"number": 12, "title": "Portfolio, taxes, and psychology", "goal": "Write a plan, rebalance calmly, know tax basics, and manage your own biases."}
+  ],
+  "weeks": [
+    {"week": 1, "theme": "Money foundations", "goal": "Build the habits that come before investing.", "days": [
+      {"day": 1, "lesson": "m01-l1"}, {"day": 2, "lesson": "m01-l2"}, {"day": 3, "lesson": "m01-l3"}, {"day": 4, "lesson": "m01-l4"}
+    ]},
+    {"week": 2, "theme": "How the stock market works", "goal": "Know what you own and how a trade happens.", "days": [
+      {"day": 5, "lesson": "m02-l1"}, {"day": 6, "lesson": "m02-l2"}, {"day": 7, "lesson": "m02-l3"}, {"day": 8, "lesson": "m02-l4"}
+    ]},
+    {"week": 3, "theme": "Funds and diversification", "goal": "Choose simple, cheap, broad funds and avoid overlap.", "days": [
+      {"day": 9, "lesson": "m03-l1"}, {"day": 10, "lesson": "m03-l2"}, {"day": 11, "lesson": "m03-l3"}, {"day": 12, "lesson": "m03-l4"}
+    ]},
+    {"week": 4, "theme": "Bonds and income", "goal": "Understand why bonds move and what role they play.", "days": [
+      {"day": 13, "lesson": "m04-l1"}, {"day": 14, "lesson": "m04-l2"}, {"day": 15, "lesson": "m04-l3"}, {"day": 16, "lesson": "m04-l4"}
+    ]},
+    {"week": 5, "theme": "Dividends, earnings, and total return", "goal": "Read the numbers behind income and quarterly reports.", "days": [
+      {"day": 17, "lesson": "m05-l1"}, {"day": 18, "lesson": "m05-l2"}, {"day": 19, "lesson": "m05-l3"}, {"day": 20, "lesson": "m05-l4"}
+    ]},
+    {"week": 6, "theme": "Reading a company", "goal": "Read the three statements and check earnings quality.", "days": [
+      {"day": 21, "lesson": "m06-l1"}, {"day": 22, "lesson": "m06-l2"}, {"day": 23, "lesson": "m06-l3"}, {"day": 24, "lesson": "m06-l4"}
+    ]},
+    {"week": 7, "theme": "Valuation and sectors", "goal": "Judge what the price assumes and write a balanced thesis.", "days": [
+      {"day": 25, "lesson": "m07-l1"}, {"day": 26, "lesson": "m07-l2"}, {"day": 27, "lesson": "m07-l3"}, {"day": 28, "lesson": "m07-l4"}
+    ]},
+    {"week": 8, "theme": "Research tools and watchlists", "goal": "Build a research habit using free, reliable sources.", "days": [
+      {"day": 29, "lesson": "m08-l1"}, {"day": 30, "lesson": "m08-l2"}, {"day": 31, "lesson": "m08-l3"}, {"day": 32, "lesson": "m08-l4"}
+    ]},
+    {"week": 9, "theme": "Orders, brokers, and costs", "goal": "Trade carefully and keep costs and accounts safe.", "days": [
+      {"day": 33, "lesson": "m09-l1"}, {"day": 34, "lesson": "m09-l2"}, {"day": 35, "lesson": "m09-l3"}, {"day": 36, "lesson": "m09-l4"}
+    ]},
+    {"week": 10, "theme": "Crypto: how it works", "goal": "Understand blockchains, tokens, DeFi, and self-custody.", "days": [
+      {"day": 37, "lesson": "m10-l1"}, {"day": 38, "lesson": "m10-l2"}, {"day": 39, "lesson": "m10-l3"}, {"day": 40, "lesson": "m10-l4"}
+    ]},
+    {"week": 11, "theme": "Crypto markets and security", "goal": "See where crypto risk really comes from and spot scams.", "days": [
+      {"day": 41, "lesson": "m11-l1"}, {"day": 42, "lesson": "m11-l2"}, {"day": 43, "lesson": "m11-l3"}, {"day": 44, "lesson": "m11-l4"}
+    ]},
+    {"week": 12, "theme": "Portfolio, taxes, and psychology", "goal": "Put it all into a calm, repeatable plan.", "days": [
+      {"day": 45, "lesson": "m12-l1"}, {"day": 46, "lesson": "m12-l2"}, {"day": 47, "lesson": "m12-l3"}, {"day": 48, "lesson": "m12-l4"}
+    ]}
+  ]
+}

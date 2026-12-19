@@ -1,0 +1,15 @@
+# Local user data (progress, watchlist, research notes, feedback)
+user_data/
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+# Operating system files
+.DS_Store
+Thumbs.db
+# Build temp files
+dist/*.tmp
+# Local environment files
+.env
+.env.*

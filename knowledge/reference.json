@@ -1,0 +1,176 @@
+{
+  "faqs": [
+    {
+      "id": "etf-vs-mutual-fund",
+      "question": "ETF vs mutual fund vs index fund: what is the difference?",
+      "aliases": ["etf vs mutual fund", "etf or mutual fund", "difference between etf and mutual fund", "etf vs index fund", "index fund vs etf", "mutual fund vs index fund", "etf vs mutual fund vs index fund", "mutual fund or etf", "index fund or etf", "mutual funds vs etfs"],
+      "tags": ["etf", "mutual fund", "index fund", "comparison"],
+      "answer": "**ETF vs mutual fund vs index fund**\nAn index fund is a strategy: it tries to copy an index such as the S&P 500. An index fund can be a mutual fund or an ETF.\n\nA traditional mutual fund trades once a day after the market closes, at net asset value (NAV). It may have a minimum investment and can be active or index.\n\nAn ETF trades on an exchange all day like a stock. Most ETFs are index funds with low expense ratios. Its price can move slightly above or below NAV, and you may pay a bid-ask spread.\n\nThe label matters less than what the fund owns and what it costs. For a beginner, a broad, low-cost index fund or ETF is usually easier to understand than an expensive active fund."
+    },
+    {
+      "id": "etf-vs-stock",
+      "question": "ETF vs a single stock: what is the difference?",
+      "aliases": ["etf vs stock", "stock vs etf", "etf or stock", "single stock vs etf", "individual stock vs etf", "etf vs individual stocks"],
+      "tags": ["etf", "stock", "diversification", "comparison"],
+      "answer": "**ETF vs a single stock**\nAn ETF usually holds many stocks or bonds in one basket, so one company's failure has a small effect. A single stock is one company: it can grow much faster than the market, or fall to zero.\n\nAn ETF gives instant diversification and is simpler to research. A single stock gives you partial ownership of one business and requires you to read its financial statements, check its debt, and judge its valuation.\n\nMany learners use a broad low-cost ETF for the core of the portfolio and keep individual stocks as small satellites, sized so a big mistake will not hurt their plan. Neither choice is automatically better; it depends on how much time you will spend and how much risk you can handle."
+    },
+    {
+      "id": "stocks-vs-crypto",
+      "question": "Stocks vs crypto: what is the difference?",
+      "aliases": ["stocks vs crypto", "crypto vs stocks", "bitcoin vs stocks", "stocks or crypto", "stock market vs crypto", "crypto vs stock market", "difference between stocks and crypto"],
+      "tags": ["stocks", "crypto", "comparison", "risk"],
+      "answer": "**Stocks vs crypto**\nA stock is ownership in a business. Its value ultimately depends on profits, cash flow, and assets. A crypto asset is a digital asset recorded on a blockchain. Its value depends on demand, network use, supply rules, and sentiment; Bitcoin, for example, has no earnings or cash flow.\n\nBoth can be volatile, but crypto is usually far more volatile and less regulated. Stocks trade on regulated exchanges through brokers, with SIPC protection for broker failure. Crypto trades 24/7 on exchanges or decentralized venues, often with weaker investor protection and custody risk.\n\nThey are not opposites. A long-term learner might hold a broad stock index fund as the core and keep crypto to a small speculative slice (many learners use 0-5%) that they can afford to lose completely. Never put rent, emergency, or borrowed money in either."
+    },
+    {
+      "id": "coins-vs-tokens",
+      "question": "Coins vs tokens: what is the difference?",
+      "aliases": ["coins vs tokens", "coin vs token", "difference between coins and tokens", "coin or token", "what is the difference between a coin and a token", "crypto coin vs token"],
+      "tags": ["crypto", "coins", "tokens", "comparison"],
+      "answer": "**Coins vs tokens**\nA coin is the native asset of its own blockchain. BTC is native to Bitcoin; ETH is native to Ethereum; SOL is native to Solana. Coins usually pay network fees and help secure the chain.\n\nA token is built on an existing blockchain using a smart contract. For example, many tokens run on Ethereum. Tokens can be stablecoins, governance tokens, utility tokens, memecoins, or many other things.\n\nTokens inherit the risks of the chain they run on and add smart-contract and issuer risk. Send a token only on the network it belongs to; a wrong-network transfer can be lost. The category tells you almost nothing about safety: check the contract, supply, team, and actual use."
+    },
+    {
+      "id": "roth-vs-traditional-ira",
+      "question": "Roth IRA vs traditional IRA: what is the difference?",
+      "aliases": ["roth vs traditional ira", "roth or traditional ira", "traditional vs roth ira", "difference between roth and traditional ira", "roth ira vs traditional ira", "traditional ira vs roth ira"],
+      "tags": ["ira", "roth ira", "taxes", "retirement", "comparison"],
+      "answer": "**Roth IRA vs traditional IRA**\nA traditional IRA may let you deduct contributions now, lowering this year's tax. You pay ordinary income tax when you withdraw in retirement. A Roth IRA is funded with after-tax money; qualified withdrawals are tax-free.\n\nA simple rule of thumb is: traditional may suit you if you expect a lower tax rate in retirement, and Roth may suit you if you expect a higher rate. The match is rarely that simple, so consider your current bracket, future income, and cash needs.\n\nBoth have yearly contribution limits, and there are income limits for Roth contributions and for deducting traditional contributions. Withdrawal rules and penalties apply. Check IRS.gov for current limits and rules, or ask a tax professional. Employer plans add another layer; you can read /learn retirement."
+    },
+    {
+      "id": "ira-vs-401k",
+      "question": "IRA vs 401(k): what is the difference?",
+      "aliases": ["ira vs 401k", "401k vs ira", "401(k) vs ira", "ira or 401k", "difference between 401k and ira", "401k vs roth ira"],
+      "tags": ["ira", "401k", "taxes", "retirement", "comparison"],
+      "answer": "**IRA vs 401(k)**\nA 401(k) is a workplace plan. Contributions come from your paycheck, the plan has a limited menu of investments, and your employer may match part of what you contribute. Some plans offer a Roth option. Fees depend on the plan.\n\nAn IRA is an account you open yourself at a broker. You choose the investments, but the yearly contribution limit is much lower than most 401(k) limits. IRAs can be traditional (possible tax deduction now, taxed later) or Roth (after-tax now, tax-free qualified withdrawals).\n\nMany workers contribute enough to a 401(k) to get the full employer match, then compare an IRA or additional 401(k) contributions. Check the fund fees in the plan, the vesting schedule, and IRS limits. This is general education, not tax advice."
+    },
+    {
+      "id": "market-vs-limit-order",
+      "question": "Market order vs limit order: what is the difference?",
+      "aliases": ["market order vs limit order", "limit order vs market order", "difference between market and limit order", "market or limit order", "market vs limit"],
+      "tags": ["orders", "market order", "limit order", "comparison"],
+      "answer": "**Market order vs limit order**\nA market order buys or sells now at the best available price. It is likely to fill, but the price can surprise you in a fast or thin market. That difference is slippage.\n\nA limit order sets the worst price you will accept. A buy limit at $48 will not pay more than $48; a sell limit at $52 will not accept less than $52. It may fill at a better price, or it may never fill if the market does not reach your limit.\n\nUse market orders only for liquid securities when you need the trade done. Use limit orders when price matters more than certainty. Either way, check the bid-ask spread and avoid thin extended-hours trading while learning."
+    },
+    {
+      "id": "stop-vs-stop-limit",
+      "question": "Stop order vs stop-limit order: what is the difference?",
+      "aliases": ["stop vs stop limit", "stop order vs stop limit order", "stop loss vs stop limit", "difference between stop and stop limit", "stop limit vs stop", "stop order or stop limit order"],
+      "tags": ["orders", "stop order", "stop-limit order", "comparison"],
+      "answer": "**Stop order vs stop-limit order**\nA stop order waits until the market trades at your stop price, then becomes a market order. A sell stop at $90 tries to get you out once the price reaches $90, but in a gap down or crash it can fill far below $90. It is not a guaranteed floor.\n\nA stop-limit order becomes a limit order at the stop. For example, a stop at $90 with a limit of $88 will not sell below $88. That protects the price, but if the stock gaps below $88, the order may not fill at all and you keep the falling stock.\n\nStops can help disciplined investors limit losses, but they can also knock you out on normal volatility. Beginners should understand both and avoid placing them in thin or extended-hours markets."
+    },
+    {
+      "id": "cex-vs-dex",
+      "question": "Centralized vs decentralized exchange: what is the difference?",
+      "aliases": ["cex vs dex", "centralized vs decentralized exchange", "centralized exchange vs decentralized exchange", "dex vs cex", "centralized or decentralized exchange", "crypto exchange vs dex"],
+      "tags": ["crypto", "exchange", "cex", "dex", "comparison"],
+      "answer": "**Centralized exchange (CEX) vs decentralized exchange (DEX)**\nA centralized exchange is a company that runs an order book and usually holds your crypto. It is easier for beginners, often supports bank deposits, and can freeze or lose assets if it fails. Crypto on a CEX is not SIPC- or FDIC-protected.\n\nA DEX is a set of smart contracts. You trade from your own wallet, keep custody, and pay gas plus a pool fee. There is no support line and no password reset. You must verify the token contract and network yourself, because fake tokens are common.\n\nMany people use a reputable CEX for small purchases and move long-term holdings into self-custody. Whatever you use, start with small amounts and never share your seed phrase with anyone, including 'support'."
+    },
+    {
+      "id": "hot-vs-cold-wallet",
+      "question": "Hot wallet vs cold wallet: what is the difference?",
+      "aliases": ["hot wallet vs cold wallet", "cold wallet vs hot wallet", "hot vs cold storage", "cold storage vs hot wallet", "hot wallet or cold wallet", "cold vs hot wallet"],
+      "tags": ["crypto", "wallet", "custody", "security", "comparison"],
+      "answer": "**Hot wallet vs cold wallet**\nA hot wallet is connected to the internet, usually a phone app or browser extension. It is convenient for small amounts and frequent use, but malware, phishing, and fake apps can reach it.\n\nA cold wallet keeps keys offline, usually on a hardware device. It is much safer from online theft, but you must protect the seed phrase and the device. If you lose both, the funds are gone. Buy hardware directly from the maker, never a random reseller.\n\nA common learning approach is to keep spending money in a hot wallet and longer-term savings in cold storage. Whoever has the seed phrase controls the funds, so never photograph it, store it in the cloud, or type it into a website."
+    },
+    {
+      "id": "stablecoin-vs-crypto",
+      "question": "Are stablecoins the same as other crypto?",
+      "aliases": ["stablecoin vs crypto", "stablecoin vs bitcoin", "are stablecoins crypto", "stablecoin or crypto", "stablecoins vs crypto", "stablecoin vs cryptocurrency"],
+      "tags": ["crypto", "stablecoin", "risk", "comparison"],
+      "answer": "**Stablecoins vs other crypto**\nA stablecoin is a crypto token designed to stay near a fixed value, usually $1. Bitcoin and most other crypto assets float freely and can move 10% or more in a day. Stablecoins are used for trading, payments, and as cash inside crypto markets.\n\nStable does not mean risk-free. Fiat-backed stablecoins depend on the issuer's reserves; crypto-backed ones depend on collateral and smart contracts; algorithmic ones can collapse, as TerraUSD did in 2022. Any stablecoin can depeg and trade below $1, and none is FDIC-insured.\n\nFor money you need soon, an insured bank account is usually safer. If you hold stablecoins, read the reserve reports, understand who can freeze or redeem them, and keep only what you need on exchanges."
+    },
+    {
+      "id": "sipc-vs-fdic",
+      "question": "SIPC vs FDIC: what does each protect?",
+      "aliases": ["sipc vs fdic", "fdic vs sipc", "difference between sipc and fdic", "is my broker insured", "is my crypto insured", "sipc or fdic"],
+      "tags": ["sipc", "fdic", "broker", "safety", "comparison"],
+      "answer": "**SIPC vs FDIC**\nFDIC insurance protects bank deposits, generally up to $250,000 per depositor, per bank, per ownership category. It does not cover stocks, mutual funds, ETFs, bonds, or crypto.\n\nSIPC protects customers of failed or bankrupt brokerage firms, up to $500,000 including $250,000 for cash claims. It helps return your securities if the broker fails. It does not protect against market losses, bad advice, or most fraud, and it does not cover crypto as such.\n\nCash at a broker may be swept into money market funds or program banks with different protections. Ask where your cash sits. Neither SIPC nor FDIC will rescue you from a price that falls."
+    },
+    {
+      "id": "bond-vs-bond-fund",
+      "question": "Individual bond vs bond fund: what is the difference?",
+      "aliases": ["bond vs bond fund", "individual bond vs bond fund", "bond or bond fund", "difference between a bond and a bond fund", "bonds vs bond funds"],
+      "tags": ["bond", "bond fund", "comparison"],
+      "answer": "**Individual bond vs bond fund**\nAn individual bond has a maturity date. If you hold a high-quality bond to maturity, you can expect the scheduled interest and principal unless the issuer defaults. If you sell early, the market price may be above or below what you paid. Individual bonds can be hard to diversify with small amounts.\n\nA bond fund holds many bonds, trades easily, and pays monthly income. It never matures, so its value moves with interest rates every day. A fund with a 6-year duration would fall roughly 6% if rates rose 1 point, all else equal.\n\nUse individual bonds or short-term funds for money you need on a known date. Use bond funds for diversified, easy exposure inside a long-term portfolio. Match the maturity or duration to your time horizon."
+    },
+    {
+      "id": "pe-vs-peg",
+      "question": "PE ratio vs PEG ratio: what is the difference?",
+      "aliases": ["pe vs peg", "peg vs pe", "difference between pe and peg", "pe or peg", "pe ratio vs peg ratio", "peg ratio vs pe ratio"],
+      "tags": ["valuation", "pe ratio", "peg ratio", "comparison"],
+      "answer": "**PE ratio vs PEG ratio**\nPE is share price divided by earnings per share. A PE of 20 means you pay $20 for each $1 of yearly profit. It is the basic valuation gauge, best compared with a company's own history and close peers.\n\nPEG divides the PE by the expected earnings growth rate. A company with a PE of 30 and expected growth of 20% has a PEG of 1.5. It tries to show whether you are paying a lot for growth.\n\nPEG is only a rough shortcut. Growth estimates are often wrong, and fast growth can slow quickly. PEG also ignores debt, cash flow, and competitive advantages. Use it as one question, not as a verdict."
+    },
+    {
+      "id": "dividend-vs-growth",
+      "question": "Dividend stocks vs growth stocks: what is the difference?",
+      "aliases": ["dividend stock vs growth stock", "growth vs dividend", "dividend vs growth investing", "dividend stocks vs growth stocks", "growth stocks vs dividend stocks", "dividend or growth"],
+      "tags": ["dividends", "growth investing", "comparison"],
+      "answer": "**Dividend stocks vs growth stocks**\nDividend stocks pay cash back to shareholders, often on a regular schedule. Their businesses are usually mature, and the income can be useful, but a very high yield may signal a dividend cut. Dividends are not guaranteed and are taxable.\n\nGrowth stocks reinvest profits to expand faster. They often pay no dividend, and their value depends more on future profits, so they can be more sensitive to interest rates and disappointing growth.\n\nNeither group is automatically better. Total return (price change plus dividends) is what matters. A broad index fund holds both kinds, which is a simple way to avoid picking a side."
+    },
+    {
+      "id": "value-vs-growth",
+      "question": "Value investing vs growth investing: what is the difference?",
+      "aliases": ["value vs growth", "growth vs value", "growth investing vs value investing", "value or growth stocks", "value stocks vs growth stocks", "value investing or growth investing"],
+      "tags": ["valuation", "value investing", "growth investing", "comparison"],
+      "answer": "**Value investing vs growth investing**\nValue investors look for businesses trading below what they think they are worth, using measures such as PE, price-to-book, or free cash flow yield. The risk is a value trap: a stock that looks cheap because the business is getting worse.\n\nGrowth investors pay up for companies expected to grow sales and profits quickly. The risk is that growth slows or expectations were too high, which can crush the stock even if the business is still growing.\n\nMost investors blend both, often through a broad index fund. If you pick stocks, judge each one on its own facts and write down what you expect the price to reflect. Do not assume either style is safer."
+    },
+    {
+      "id": "dca-vs-lump-sum",
+      "question": "Dollar-cost averaging vs lump sum: which is better?",
+      "aliases": ["dca vs lump sum", "lump sum vs dollar cost averaging", "dollar cost averaging vs lump sum", "invest all at once or spread out", "lump sum or dollar cost averaging", "dollar cost averaging or lump sum"],
+      "tags": ["dca", "investing plan", "comparison"],
+      "answer": "**Dollar-cost averaging vs lump sum**\nDollar-cost averaging (DCA) means investing a fixed amount on a regular schedule, such as monthly. It removes timing decisions, builds a habit, and fits people who invest from each paycheck. If you already hold a large sum, spreading it over several months is a form of DCA that can be easier emotionally.\n\nInvesting a lump sum all at once has historically beaten spreading it out about two-thirds of the time, because markets tend to rise over time and cash left out of the market misses gains. But the best approach for you is the one you will actually follow through a scary market.\n\nFor most workers, automatic monthly investing from income is DCA by default. If you receive a windfall, choose a schedule you can stick with and do not leave the money in cash for years out of fear."
+    }
+  ],
+  "sources": [
+    {
+      "category": "Company and fund filings (primary sources)",
+      "items": [
+        {"name": "SEC EDGAR", "url": "https://www.sec.gov/edgar/search/", "note": "Official US filings: 10-K, 10-Q, 8-K, proxy, IPO documents"},
+        {"name": "Company investor relations page", "url": "https://www.sec.gov/edgar/search/", "note": "Search '[company name] investor relations' and open the official site for earnings calls and presentations"},
+        {"name": "SEC Investor.gov", "url": "https://www.investor.gov/", "note": "Investor education, tools, and links to check firms and professionals"},
+        {"name": "FINRA BrokerCheck", "url": "https://brokercheck.finra.org/", "note": "Check a broker or adviser's registration and history"}
+      ]
+    },
+    {
+      "category": "Market, fund, and economic data (free starting points)",
+      "items": [
+        {"name": "Yahoo Finance", "url": "https://finance.yahoo.com/", "note": "Quotes, basic financials, fund pages; verify important numbers in filings"},
+        {"name": "Google Finance", "url": "https://www.google.com/finance/", "note": "Simple quotes and charts"},
+        {"name": "Stockanalysis.com", "url": "https://stockanalysis.com/", "note": "Free financial statements, ratios, and ETF pages"},
+        {"name": "Finviz", "url": "https://finviz.com/", "note": "Screener and heat maps; useful for ideas, not proof"},
+        {"name": "Morningstar", "url": "https://www.morningstar.com/", "note": "Fund research pages; some content may require a free account"},
+        {"name": "FRED (Federal Reserve Bank of St. Louis)", "url": "https://fred.stlouisfed.org/", "note": "Interest rates, inflation, unemployment, and other economic data"},
+        {"name": "TreasuryDirect", "url": "https://www.treasurydirect.gov/", "note": "US Treasury bills, notes, bonds, TIPS, and savings bond rules and rates"}
+      ]
+    },
+    {
+      "category": "Crypto data and research (free starting points)",
+      "items": [
+        {"name": "CoinGecko", "url": "https://www.coingecko.com/", "note": "Prices, market cap, supply, and basic project data"},
+        {"name": "CoinMarketCap", "url": "https://coinmarketcap.com/", "note": "Prices, supply, and rankings; some content is sponsored"},
+        {"name": "DefiLlama", "url": "https://defillama.com/", "note": "DeFi activity, fees, and total value locked"},
+        {"name": "Messari", "url": "https://messari.io/", "note": "Research and project data; some content is paid"},
+        {"name": "Official project website, docs, and code", "url": "https://www.coingecko.com/", "note": "Find the official links yourself from multiple sources. Check audits, GitHub activity, and token unlocks"},
+        {"name": "Block explorer for the network", "url": "https://www.coingecko.com/", "note": "Find the explorer on the official project site. Transactions and holders are public, but can be hard to interpret"}
+      ]
+    },
+    {
+      "category": "Safety, regulators, and reporting",
+      "items": [
+        {"name": "FTC ReportFraud", "url": "https://reportfraud.ftc.gov/", "note": "Report fraud in the US"},
+        {"name": "FBI IC3", "url": "https://www.ic3.gov/", "note": "Report internet crime, including crypto scams"},
+        {"name": "SEC complaint page", "url": "https://www.sec.gov/oiea/Complaint.html", "note": "Report a possible securities fraud or bad broker"},
+        {"name": "IRS", "url": "https://www.irs.gov/", "note": "Tax forms, instructions, and current rules for investing and digital assets"},
+        {"name": "FINRA BrokerCheck", "url": "https://brokercheck.finra.org/", "note": "Verify a broker or firm before sending money"}
+      ]
+    }
+  ],
+  "scam_red_flags": [
+    {"sign": "Guaranteed or risk-free high returns", "why": "Real investing has no guaranteed returns. This is the clearest warning sign."},
+    {"sign": "Request for your seed phrase, private key, or password", "why": "No legitimate service or support agent ever needs these. Anyone with the seed phrase controls the funds."},
+    {"sign": "Pressure to act fast or keep it secret", "why": "Scammers rush you and isolate you from people who might spot the fraud."},
+    {"sign": "Payment by crypto, wire, gift card, or a fee before withdrawal", "why": "These payment methods are hard to reverse and commonly used in fraud."},
+    {"sign": "An account manager, VIP signals, or a chat group", "why": "These are common pump-and-dump, Ponzi, and fake-platform tactics."},
+    {"sign": "Fake apps, links, wallet connection requests, or free crypto giveaways", "why": "They can be phishing sites or wallet drainers that steal your assets."},
+    {"sign": "An unregistered firm or a promised recovery for an upfront fee", "why": "Check regulators yourself. Recovery scams target victims a second time."}
+  ]
+}
